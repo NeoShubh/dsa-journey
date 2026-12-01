@@ -1,4 +1,4 @@
-package com.example.dsa.greedy;
+package com.example.dsa.intervals;
 
 import java.util.ArrayList;
 import java.util.List;
