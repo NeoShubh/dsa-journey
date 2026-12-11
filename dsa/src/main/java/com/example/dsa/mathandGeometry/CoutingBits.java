@@ -24,6 +24,10 @@ public class CoutingBits {
         }
         for(int i=0;i<res.length;i++)
             System.out.print(res[i]+" ");
+        int t = -3;
+
+        System.out.println(t >> 1);
+        System.out.println(t >>> 1);
 
     }
 }
