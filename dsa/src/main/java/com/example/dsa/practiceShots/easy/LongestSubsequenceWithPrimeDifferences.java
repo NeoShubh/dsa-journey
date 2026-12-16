@@ -1,4 +1,4 @@
-package com.example.dsa.practiceShots;
+package com.example.dsa.practiceShots.easy;
 
 public class LongestSubsequenceWithPrimeDifferences {
     public static void main(String [] args){

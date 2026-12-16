@@ -1,4 +1,4 @@
-package com.example.dsa.practiceShots;
+package com.example.dsa.practiceShots.medium;
 
 import java.util.Arrays;
 
