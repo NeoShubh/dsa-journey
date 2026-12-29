@@ -80,6 +80,90 @@ class Counter {
 
 **Use case:** Counters, sequence numbers, and simple numeric state shared across threads.
 
+# ReentrantLock in Java
+
+`ReentrantLock` is a class in the `java.util.concurrent.locks` package that provides explicit locking to achieve thread safety.
+
+It works similarly to `synchronized`, but provides more control over acquiring and releasing locks.
+
+## 1. Why ReentrantLock?
+
+- Allows only one thread at a time to access a critical section when using an exclusive lock.
+- Supports fairness policies.
+- Supports `tryLock()` to attempt acquiring a lock without waiting indefinitely.
+- Supports interruptible lock acquisition using `lockInterruptibly()`.
+- Allows the same thread to acquire the lock multiple times (reentrant).
+
+## 2. What does Reentrant mean?
+
+If a thread already holds a lock, it can acquire the same lock again without getting blocked.
+
+The thread must release the lock the same number of times it acquired it.
+
+## 3. Example
+
+```java
+import java.util.concurrent.locks.ReentrantLock;
+
+class Counter {
+    private int count = 0;
+
+    private final ReentrantLock lock = new ReentrantLock();
+
+    public void increment() {
+        lock.lock();
+        try {
+            count++;
+        } finally {
+            lock.unlock();
+        }
+    }
+}
+```
+
+**Why use `finally`?**
+
+To ensure the lock is released even if an exception occurs.
+
+## 4. Important Methods
+
+| Method | Purpose |
+|---|---|
+| `lock()` | Acquires the lock; waits if unavailable. |
+| `unlock()` | Releases the lock. |
+| `tryLock()` | Attempts to acquire the lock without waiting indefinitely. |
+| `lockInterruptibly()` | Acquires the lock but allows interruption while waiting. |
+| `isLocked()` | Checks whether the lock is held by any thread. |
+| `getHoldCount()` | Returns how many times the current thread has acquired the lock. |
+
+## 5. ReentrantLock vs synchronized
+
+| Feature | synchronized | ReentrantLock |
+|---|---|---|
+| Lock acquisition | Automatic | Explicit using `lock()` |
+| Lock release | Automatic | Manual using `unlock()` |
+| `tryLock()` | Not supported | Supported |
+| Fairness | No fairness option | Supports fairness policy |
+| Interruptible acquisition | No | Yes, using `lockInterruptibly()` |
+| Reentrant | Yes | Yes |
+
+## 6. Fair vs Non-Fair Lock
+
+```java
+ReentrantLock lock = new ReentrantLock(true);
+```
+
+- **Fair Lock (`true`):** Threads waiting longest generally get the lock first.
+- **Non-Fair Lock (`false`):** No guaranteed waiting order; a new thread may acquire the lock before waiting threads.
+
+Non-fair locking is the default.
+
+## Interview Answer
+
+"ReentrantLock is an explicit locking mechanism in Java that provides thread safety, similar to synchronized. Its main advantage is additional control through methods like `tryLock()`, `lockInterruptibly()`, and fairness policies. It is reentrant, meaning the same thread can acquire the lock multiple times. We must release the lock manually, preferably inside a finally block."
+
+**Remember:** `synchronized` is sufficient for many use cases. Use `ReentrantLock` when you need additional locking features.
+
 ### Comparison table
 
 | Feature | `synchronized` | `volatile` | `AtomicInteger` |
