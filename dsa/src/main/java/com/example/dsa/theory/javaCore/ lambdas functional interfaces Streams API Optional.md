@@ -113,4 +113,17 @@ public class GFG {
         executor.shutdown();
     }
 }
+
+
 ```
+
+#### Runnable vs Callable
+
+| Feature | Runnable | Callable |
+|---|---|---|
+| Abstract method | `run()` | `call()` |
+| Return type | void | Generic type V |
+| Checked exceptions | Not directly | Yes |
+| Functional interface | Yes | Yes |
+| Lambda support | Yes | Yes |
+| Result | No direct result | Future |
