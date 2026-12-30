@@ -117,6 +117,7 @@ The user retries the same request, and the server may process the payment twice.
 
 - Client generates a unique key for each payment request.
 - Server stores that key along with the payment result.
+- The client will have single key means same key will be used for his transcation
 - If the same key is received again, the server returns the previous result instead of processing the payment again.
 
 Example:
