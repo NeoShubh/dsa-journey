@@ -128,7 +128,35 @@ Idempotency-Key: payment-12345
 ```
 
 Even if the client sends this request five times with the same key, only one payment should be processed.
+# Idempotency Key – Identifying Same vs New Transactions
 
+## 1. How do we determine whether a request is for the same transaction or a new transaction?
+
+The **frontend determines this based on the payment action**, not by comparing the transaction amount.
+
+### Example Flow
+
+1. Customer clicks **Pay ₹5,000**.
+2. Frontend generates an idempotency key, such as `TXN-123`.
+3. If the request times out or fails due to a network issue, the frontend retries using the same key: `TXN-123`.
+4. If the customer intentionally clicks **Pay Again** to initiate another payment, the frontend generates a new key: `TXN-456`.
+
+## 2. Backend Responsibility
+
+- **Same idempotency key:** Return the existing transaction result without processing the payment again.
+- **New idempotency key:** Process it as a new transaction.
+
+## 3. Important Points
+
+- Don't generate a new key just because the previous request timed out. The first payment might already have succeeded.
+- Generate a new key only when the customer initiates a genuinely new transaction.
+- The frontend should reuse the same key for retries.
+- The backend should store idempotency keys and transaction results to prevent duplicate processing.
+- In real payment systems, the key is usually associated with a unique payment attempt or order created by the application.
+
+## 4. Interview Answer
+
+We generate an idempotency key when a customer initiates a payment. If the same request is retried due to a timeout or network failure, we reuse the same key. If the customer initiates a new payment, we generate a new key. The backend checks this key to prevent duplicate transactions.
 **Interview Answer:**
 
 "We can prevent duplicate payments using an idempotency key. The client sends a unique key with the request, and the server stores it. If the same key is received again, the server returns the previous response without processing the payment again."
